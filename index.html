@@ -1,0 +1,3133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="showroom">
+  <title>Введение отрицательных чисел: Температура и шкала — Тренажёр (6 класс)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Showroom core palette */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+      --surface-white: #ffffff;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #5c5c62;
+
+      /* Rules */
+      --outline: #c6c6cc;
+      --outline-variant: #e5e5ea;
+
+      /* Accents */
+      --primary: #006bd6;
+      --primary-hover: #0055ad;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #004c99;
+      --secondary: #bf4800;
+      --tertiary: #1d1d1f;
+      --error: #c41023;
+      --on-error: #ffffff;
+
+      /* Semantic UI states */
+      --positive: #19712e;
+      --positive-bg: #eaf7ed;
+      --positive-border: #aadcb6;
+      --warning: #944d00;
+      --warning-bg: #fff6eb;
+      --warning-border: #f3c88f;
+      --error-bg: #fdecef;
+      --error-border: #f3b8c0;
+      --focus: #006bd6;
+
+      /* Temperature theme tokens */
+      --temp-warm: #e06000;
+      --temp-warm-bright: #f59e0b;
+      --temp-warm-bg: #fff7ed;
+      --temp-warm-chip: #ffedd5;
+      --temp-warm-text: #963b00;
+      --temp-warm-border: #fdba74;
+
+      --temp-zero: #1d1d1f;
+      --temp-zero-bg: #ffffff;
+      --temp-zero-highlight: #f0f0f4;
+
+      --temp-cold: #0072c6;
+      --temp-cold-bright: #38bdf8;
+      --temp-cold-bg: #eff7ff;
+      --temp-cold-chip: #dbeafe;
+      --temp-cold-text: #004a85;
+      --temp-cold-border: #93c5fd;
+
+      --tube-track: #e6e7ec;
+      --tube-glass-edge: #d1d3db;
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --headline-tracking: -0.03em;
+      --figure-tracking: -0.025em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --focus-ring: 0 0 0 3px rgb(0 107 214 / 0.28);
+      --mercury-shadow: inset 0 1px 3px rgb(0 0 0 / 0.12);
+      --knob-shadow: 0 3px 10px rgb(0 0 0 / 0.18);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Page container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header / Headline Stack */
+    .hero-header {
+      text-align: center;
+      padding-block: var(--space-md) var(--space-sm);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--temp-warm-bg);
+      border: 1px solid var(--temp-warm-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+    .hero-header h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      margin: var(--space-sm) auto 0;
+      max-width: 64ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+    }
+
+    /* KPI / Progress strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .stat-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .stat-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--temp-cold) 0%, var(--primary) 55%, var(--temp-warm) 100%);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-xs);
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 345px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Left Column: Interactive Thermometer */
+    .thermo-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      position: sticky;
+      top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .thermo-panel.mode-answer {
+      box-shadow: 0 0 0 2px var(--primary), var(--tile-shadow-hover);
+      background: var(--surface-white);
+    }
+    .thermo-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .thermo-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .thermo-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .mode-pill {
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .mode-pill.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Digital Readout Card */
+    .thermo-readout {
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+    }
+    .thermo-readout.is-warm {
+      background: var(--temp-warm-bg);
+      border-color: var(--temp-warm-border);
+    }
+    .thermo-readout.is-cold {
+      background: var(--temp-cold-bg);
+      border-color: var(--temp-cold-border);
+    }
+    .thermo-readout.is-zero {
+      background: var(--temp-zero-bg);
+      border-color: var(--temp-zero);
+    }
+    .readout-temp {
+      font-family: var(--font-mono);
+      font-size: 1.625rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .thermo-readout.is-warm .readout-temp { color: var(--temp-warm-text); }
+    .thermo-readout.is-cold .readout-temp { color: var(--temp-cold-text); }
+    .readout-meta {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .readout-zone {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .thermo-readout.is-warm .readout-zone { color: var(--temp-warm-text); }
+    .thermo-readout.is-cold .readout-zone { color: var(--temp-cold-text); }
+    .readout-sub {
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Scale Wrapper */
+    .thermo-scale-shell {
+      position: relative;
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      user-select: none;
+      touch-action: none;
+    }
+    .zone-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--space-xs);
+    }
+    .zone-banner.warm {
+      background: var(--temp-warm-chip);
+      color: var(--temp-warm-text);
+      margin-bottom: var(--space-xs);
+    }
+    .zone-banner.cold {
+      background: var(--temp-cold-chip);
+      color: var(--temp-cold-text);
+      margin-top: var(--space-xs);
+    }
+
+    .scale-body {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+
+    /* Glass Tube Column */
+    .tube-column {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-block: 7px;
+    }
+    .tube-track {
+      position: relative;
+      width: 18px;
+      height: 100%;
+      background: var(--tube-track);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--tube-glass-edge);
+      box-shadow: var(--mercury-shadow);
+      overflow: hidden;
+    }
+    .tube-mercury {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 50%;
+      border-radius: var(--rounded-full);
+      transition: height var(--dur-short) var(--ease-out);
+      background: linear-gradient(
+        to top,
+        var(--temp-cold) 0%,
+        var(--temp-cold-bright) 48%,
+        var(--temp-warm-bright) 52%,
+        var(--temp-warm) 100%
+      );
+      background-size: 100% 465px;
+      background-position: bottom center;
+    }
+    .tube-zero-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: var(--temp-zero);
+      z-index: 2;
+      transform: translateY(-50%);
+    }
+    .tube-bulb {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      margin-top: -6px;
+      border: 2px solid var(--surface-white);
+      box-shadow: var(--knob-shadow);
+      background: var(--temp-cold);
+      transition: background-color var(--dur-short) var(--ease-out);
+      z-index: 3;
+    }
+    .tube-bulb.is-warm { background: var(--temp-warm); }
+    .tube-bulb.is-zero { background: var(--temp-zero); }
+
+    /* Clickable 31 Degree Rows (+15 down to -15) */
+    .degree-rows {
+      display: flex;
+      flex-direction: column;
+    }
+    .degree-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 18px 46px 1fr;
+      align-items: center;
+      height: 16px;
+      padding: 0 var(--space-xs);
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 4px;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .degree-row.is-warm-zone { background: var(--temp-warm-bg); }
+    .degree-row.is-cold-zone { background: var(--temp-cold-bg); }
+    .degree-row.is-zero-row {
+      height: 22px;
+      background: var(--temp-zero);
+      color: var(--surface-white);
+      margin-block: 1px;
+      border-radius: 6px;
+    }
+    .degree-row:hover:not(.is-zero-row) {
+      background: var(--surface-container-high);
+    }
+    .degree-row.is-selected:not(.is-zero-row) {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 1.5px var(--primary);
+    }
+    .degree-row.is-selected.is-warm-zone {
+      background: var(--temp-warm-chip);
+      box-shadow: inset 0 0 0 1.5px var(--temp-warm);
+    }
+    .degree-row.is-selected.is-cold-zone {
+      background: var(--temp-cold-chip);
+      box-shadow: inset 0 0 0 1.5px var(--temp-cold);
+    }
+    .degree-row.is-selected.is-zero-row {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .degree-row.is-target-reveal {
+      box-shadow: inset 0 0 0 2px var(--positive) !important;
+      background: var(--positive-bg) !important;
+      color: var(--positive) !important;
+    }
+
+    .tick-mark {
+      height: 1.5px;
+      width: 8px;
+      background: var(--outline);
+      justify-self: start;
+    }
+    .degree-row.is-major .tick-mark {
+      width: 14px;
+      height: 2px;
+      background: var(--on-surface);
+    }
+    .degree-row.is-zero-row .tick-mark {
+      width: 14px;
+      height: 2px;
+      background: var(--surface-white);
+    }
+
+    .tick-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+      line-height: 1;
+    }
+    .degree-row.is-major .tick-label {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .degree-row.is-warm-zone.is-major .tick-label { color: var(--temp-warm-text); }
+    .degree-row.is-cold-zone.is-major .tick-label { color: var(--temp-cold-text); }
+    .degree-row:not(.is-major) .tick-label {
+      opacity: 0.45;
+      font-size: 0.65rem;
+    }
+    .degree-row:hover .tick-label,
+    .degree-row.is-selected .tick-label,
+    .degree-row.is-start-mark .tick-label,
+    .degree-row.is-target-reveal .tick-label {
+      opacity: 1;
+      font-weight: 700;
+    }
+    .degree-row.is-zero-row .tick-label {
+      color: var(--surface-white);
+      font-weight: 700;
+      opacity: 1;
+      font-size: 0.76rem;
+    }
+
+    .row-badges {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .badge-pin {
+      padding: 2px 6px;
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      color: var(--surface-white);
+    }
+    .badge-pin.warm { background: var(--temp-warm); color: var(--on-primary); }
+    .badge-pin.cold { background: var(--temp-cold); color: var(--on-primary); }
+    .badge-pin.start { background: var(--surface-container-high); color: var(--on-surface); border: 1px solid var(--outline); }
+    .badge-pin.target { background: var(--positive); color: var(--on-primary); }
+    .zero-word {
+      font-family: var(--font-label);
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--surface-white);
+      opacity: 0.92;
+    }
+
+    /* Thermometer Fine Controls */
+    .thermo-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .step-btn {
+      min-height: 44px;
+      border: 1px solid var(--outline);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover:not(:disabled) { background: var(--surface-container); }
+    .step-btn:active:not(:disabled) { transform: scale(0.97); }
+    .step-btn.cold { color: var(--temp-cold-text); border-color: var(--temp-cold-border); background: var(--temp-cold-bg); }
+    .step-btn.warm { color: var(--temp-warm-text); border-color: var(--temp-warm-border); background: var(--temp-warm-bg); }
+    .step-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .step-btn.is-compact {
+      padding-inline: var(--space-md);
+    }
+    .is-hidden {
+      display: none !important;
+    }
+
+    .thermo-helper-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Right Column: Trainer Panel */
+    .trainer-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-lg);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover { background: var(--surface-container); color: var(--on-surface); }
+    .filter-btn.is-active {
+      background: var(--surface-white);
+      color: var(--on-surface);
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+    }
+
+    /* 28-Task Map */
+    .task-map-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .task-map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .task-map-title {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .task-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+    }
+    .legend-dot.done1 { background: var(--positive); border-color: var(--positive); }
+    .legend-dot.done2 { background: var(--temp-warm); border-color: var(--temp-warm); }
+    .legend-dot.failed { background: var(--error); border-color: var(--error); }
+
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(14, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .task-dot {
+      height: 36px;
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .task-dot:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .task-dot.is-current {
+      box-shadow: 0 0 0 2.5px var(--primary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .task-dot.is-correct-1 {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+    .task-dot.is-correct-2 {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+    .task-dot.is-retry {
+      background: var(--temp-warm-chip);
+      color: var(--temp-warm-text);
+      border-color: var(--temp-warm-border);
+    }
+    .task-dot.is-failed {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+    .task-dot.is-dimmed {
+      opacity: 0.32;
+    }
+
+    /* Main Task Card */
+    .task-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .task-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip.neutral {
+      background: var(--surface-white);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+    .chip.attempt-1 {
+      background: var(--surface-white);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .chip.attempt-2 {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+    .chip.done-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--positive-border);
+    }
+    .chip.done-fail {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+
+    .task-question {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .task-instruction {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Type 1: Multiple Choice */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-card {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-white);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .option-card:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .option-card.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .option-card.is-wrong-tried {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+      opacity: 0.78;
+    }
+    .option-card.is-correct-reveal {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: 0 0 0 1px var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .option-card:disabled { cursor: default; }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .option-card.is-selected .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-card.is-correct-reveal .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-card.is-wrong-tried .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Type 2: Self Input */
+    .input-group {
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .input-label {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .sign-helper {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .sign-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .sign-btn:hover:not(:disabled) { background: var(--surface-container); }
+    .sign-btn.cold { color: var(--temp-cold-text); border-color: var(--temp-cold-border); background: var(--temp-cold-bg); }
+    .sign-btn.warm { color: var(--temp-warm-text); border-color: var(--temp-warm-border); background: var(--temp-warm-bg); }
+    .sign-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .answer-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .answer-input {
+      width: 150px;
+      height: 48px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .answer-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+    .answer-input:disabled {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+    .unit-suffix {
+      font-family: var(--font-mono);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .input-hint {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Type 3: Thermometer Scale Placement Card */
+    .scale-task-box {
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+    .scale-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .picked-temp-display {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .picked-temp-badge {
+      min-width: 96px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--on-surface);
+    }
+    .picked-temp-badge.is-warm {
+      background: var(--temp-warm-bg);
+      border-color: var(--temp-warm);
+      color: var(--temp-warm-text);
+    }
+    .picked-temp-badge.is-cold {
+      background: var(--temp-cold-bg);
+      border-color: var(--temp-cold);
+      color: var(--temp-cold-text);
+    }
+    .picked-temp-badge.is-zero {
+      background: var(--temp-zero);
+      border-color: var(--temp-zero);
+      color: var(--surface-white);
+    }
+    .scale-quick-steps {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    /* Type 4: Rule Assembly (Drag & Drop + Click) */
+    .assembly-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .assembly-zone-card {
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+      border: 1.5px dashed var(--outline);
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .assembly-zone-card.is-drag-over {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .assembly-zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .assembly-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .word-slot-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      min-height: 44px;
+      align-items: center;
+    }
+    .empty-slot-hint {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      font-style: italic;
+    }
+    .word-bank-card {
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .word-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .word-chip:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .word-chip.is-placed {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .word-chip.is-placed:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .word-chip.is-dragging { opacity: 0.5; }
+    .word-chip:disabled { cursor: default; opacity: 0.85; }
+    .word-order-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+
+    /* Buttons */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .nav-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn-ghost {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: var(--rounded-full);
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--primary-container); }
+    .btn-danger-ghost {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      color: var(--error);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--error-border);
+      cursor: pointer;
+    }
+    .btn-danger-ghost:hover { background: var(--error-bg); }
+    .btn-danger-ghost.is-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Inline Feedback / Hint / Explanation Panel */
+    .feedback-panel {
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel.is-hidden { display: none; }
+    .feedback-panel.is-hint {
+      background: var(--warning-bg);
+      border: 1.5px solid var(--warning-border);
+      color: var(--warning);
+    }
+    .feedback-panel.is-success {
+      background: var(--positive-bg);
+      border: 1.5px solid var(--positive-border);
+      color: var(--positive);
+    }
+    .feedback-panel.is-error {
+      background: var(--error-bg);
+      border: 1.5px solid var(--error-border);
+      color: var(--error);
+    }
+    .feedback-panel.is-validation {
+      background: var(--primary-container);
+      border: 1.5px solid var(--primary);
+      color: var(--on-primary-container);
+    }
+    .feedback-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .feedback-body {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .feedback-answer-box {
+      margin-top: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .summary-card.is-hidden { display: none; }
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .summary-type-tile {
+      background: var(--surface-white);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .summary-type-name {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .summary-type-score {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-block: var(--space-md) var(--space-lg);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .thermo-panel {
+        position: static;
+      }
+      .task-grid {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+      .task-card {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .action-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-btns {
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header -->
+    <header class="hero-header">
+      <div class="eyebrow">
+        <span>Математика · 6 класс · Проблемное введение отрицательных чисел</span>
+      </div>
+      <h1>Температура и шкала: интерактивный тренажёр</h1>
+      <p class="hero-lede">
+        Исследуйте переход через 0 °C на вертикальном термометре и решите 28 заданий четырёх типов.
+        При первой ошибке система даст подсказку и вторую попытку; после второй — покажет верный ответ и разбор.
+      </p>
+    </header>
+
+    <!-- Progress & Score Strip -->
+    <section class="stats-strip" aria-label="Статистика выполнения">
+      <div class="stat-tile">
+        <div class="stat-top">
+          <span class="stat-label">Прогресс по тренажёру</span>
+          <span class="stat-label" id="progress-percent">0%</span>
+        </div>
+        <div class="stat-value" id="stat-progress">0 из 28</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="stat-tile">
+        <div class="stat-top">
+          <span class="stat-label">Набранные баллы</span>
+          <span class="stat-label" id="stat-accuracy">Точность: —</span>
+        </div>
+        <div class="stat-value" id="stat-score">0 / 56</div>
+        <span class="stat-caption">2 балла с 1-й попытки · 1 балл со 2-й</span>
+      </div>
+
+      <div class="stat-tile">
+        <div class="stat-top">
+          <span class="stat-label">Управление</span>
+        </div>
+        <div class="stat-value" id="stat-mastered">Верно: 0</div>
+        <div class="stat-actions">
+          <button type="button" class="btn-ghost" id="btn-toggle-summary" onclick="toggleSummary()">Итоги по типам</button>
+          <button type="button" class="btn-danger-ghost" id="btn-reset" onclick="handleReset(this)">Сбросить всё</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <div class="workspace-grid">
+      <!-- Left: Interactive Vertical Thermometer (-15 °C to +15 °C) -->
+      <aside class="thermo-panel" id="thermo-panel" aria-label="Интерактивный вертикальный термометр">
+        <div class="thermo-header">
+          <div class="thermo-title-row">
+            <h2 class="thermo-title">Термометр (−15…+15 °C)</h2>
+            <span class="mode-pill" id="thermo-mode-pill">Модель для счёта</span>
+          </div>
+        </div>
+
+        <div class="thermo-readout is-zero" id="thermo-readout">
+          <div>
+            <div class="readout-temp" id="readout-temp">0 °C</div>
+          </div>
+          <div class="readout-meta">
+            <span class="readout-zone" id="readout-zone">Точка отсчёта (ноль)</span>
+            <span class="readout-sub" id="readout-sub">Ни положительное, ни отрицательное</span>
+          </div>
+        </div>
+
+        <div class="thermo-scale-shell" id="thermo-scale-shell">
+          <div class="zone-banner warm">
+            <span>☀ Выше нуля · Тепло (+)</span>
+            <span>+15 °C</span>
+          </div>
+
+          <div class="scale-body">
+            <!-- Glass Tube & Mercury Column -->
+            <div class="tube-column" aria-hidden="true">
+              <div class="tube-track" id="tube-track">
+                <div class="tube-zero-line"></div>
+                <div class="tube-mercury" id="tube-mercury"></div>
+              </div>
+              <div class="tube-bulb is-zero" id="tube-bulb"></div>
+            </div>
+
+            <!-- 31 Clickable Integer Rows (+15 down to -15) -->
+            <div class="degree-rows" id="degree-rows" role="listbox" aria-label="Шкала температуры от +15 до -15 градусов">
+              <!-- Generated by JS -->
+            </div>
+          </div>
+
+          <div class="zone-banner cold">
+            <span>❄ Ниже нуля · Мороз (−)</span>
+            <span>−15 °C</span>
+          </div>
+        </div>
+
+        <div class="thermo-controls">
+          <button type="button" class="step-btn cold" id="btn-step-down" onclick="stepThermometer(-1)" aria-label="Понизить на 1 градус">−1 °C</button>
+          <button type="button" class="step-btn" id="btn-step-zero" onclick="setThermometer(0)" aria-label="Установить 0 градусов">0 °C</button>
+          <button type="button" class="step-btn warm" id="btn-step-up" onclick="stepThermometer(1)" aria-label="Повысить на 1 градус">+1 °C</button>
+        </div>
+
+        <p class="thermo-helper-note" id="thermo-helper-note">
+          Нажмите на любое деление или используйте кнопки −1 °C / +1 °C, чтобы отсчитывать шаги вверх (потепление) и вниз (похолодание).
+        </p>
+      </aside>
+
+      <!-- Right: Tasks & Controls -->
+      <main class="trainer-panel">
+        <!-- Category Filter -->
+        <nav class="filter-bar" aria-label="Фильтр типов заданий">
+          <button type="button" class="filter-btn is-active" data-filter="all" onclick="setFilter('all')">Все (28)</button>
+          <button type="button" class="filter-btn" data-filter="choice" onclick="setFilter('choice')">1. Выбор ответа (7)</button>
+          <button type="button" class="filter-btn" data-filter="input" onclick="setFilter('input')">2. Ввод числа (7)</button>
+          <button type="button" class="filter-btn" data-filter="scale" onclick="setFilter('scale')">3. Отметка на шкале (7)</button>
+          <button type="button" class="filter-btn" data-filter="order" onclick="setFilter('order')">4. Сборка правил (7)</button>
+        </nav>
+
+        <!-- Summary Breakdown Card (toggled or shown at completion) -->
+        <section class="summary-card is-hidden" id="summary-card" aria-label="Итоговый отчёт по тренажёру">
+          <div class="summary-header">
+            <div>
+              <h2 class="task-question" id="summary-title">Итоги работы в тренажёре</h2>
+              <p class="task-instruction" id="summary-subtitle">Разбивка результатов по четырём типам заданий.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="toggleSummary()">Скрыть итоги</button>
+          </div>
+          <div class="summary-grid" id="summary-grid">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- 28-Task Navigation Map -->
+        <section class="task-map-card" aria-label="Навигация по 28 заданиям">
+          <div class="task-map-header">
+            <span class="task-map-title">Карта заданий (1–7: выбор · 8–14: ввод · 15–21: шкала · 22–28: правила)</span>
+            <div class="task-legend">
+              <span class="legend-item"><span class="legend-dot done1"></span>С 1-й (2 б.)</span>
+              <span class="legend-item"><span class="legend-dot done2"></span>Со 2-й (1 б.)</span>
+              <span class="legend-item"><span class="legend-dot failed"></span>Неверно (0 б.)</span>
+            </div>
+          </div>
+          <div class="task-grid" id="task-grid">
+            <!-- Generated by JS -->
+          </div>
+        </section>
+
+        <!-- Active Task Card -->
+        <article class="task-card" id="task-card" aria-live="polite">
+          <div class="task-meta">
+            <div class="task-badges">
+              <span class="chip" id="task-number-chip">Задание 1 из 28</span>
+              <span class="chip neutral" id="task-type-chip">Выбор ответа</span>
+            </div>
+            <span class="chip attempt-1" id="task-attempt-chip">Попытка 1 из 2</span>
+          </div>
+
+          <div>
+            <h2 class="task-question" id="task-question">Загрузка задания…</h2>
+            <p class="task-instruction" id="task-instruction"></p>
+          </div>
+
+          <!-- Dynamic Interactive Task Body (Static Containers for All 4 Task Types) -->
+          <div id="task-workspace">
+            <!-- Type 1: Multiple Choice -->
+            <div id="workspace-choice" class="options-list is-hidden" role="radiogroup" aria-label="Варианты ответа"></div>
+
+            <!-- Type 2: Self Numeric Input -->
+            <div id="workspace-input" class="input-group is-hidden">
+              <label class="input-label" id="numeric-answer-label" for="numeric-answer-input">Ответ (°C):</label>
+              <div class="input-row">
+                <div class="sign-helper" aria-label="Быстрый ввод знака">
+                  <button type="button" class="sign-btn cold" id="btn-sign-minus" onclick="applyInputSign('-')" aria-label="Добавить знак минус">−</button>
+                  <button type="button" class="sign-btn warm" id="btn-sign-plus" onclick="applyInputSign('+')" aria-label="Добавить знак плюс">+</button>
+                </div>
+                <div class="answer-input-wrap">
+                  <input type="text"
+                         id="numeric-answer-input"
+                         class="answer-input"
+                         inputmode="text"
+                         autocomplete="off"
+                         oninput="updateInputValue(this.value)"
+                         onkeydown="handleInputKeydown(event)">
+                  <span class="unit-suffix">°C</span>
+                </div>
+              </div>
+              <p class="input-hint">Можно ввести целое число со знаком «−» или «+» (например: −5 или +4).</p>
+            </div>
+
+            <!-- Type 3: Thermometer Scale Placement -->
+            <div id="workspace-scale" class="scale-task-box is-hidden">
+              <div class="scale-status-row">
+                <div class="picked-temp-display">
+                  <div>
+                    <div class="stat-label">Начальная точка</div>
+                    <strong id="scale-start-value">0 °C</strong>
+                  </div>
+                  <div>
+                    <div class="stat-label">Ваша отметка на шкале</div>
+                    <div class="picked-temp-badge" id="scale-picked-badge">Не выбрано</div>
+                  </div>
+                </div>
+                <div class="scale-quick-steps">
+                  <button type="button" class="step-btn cold is-compact" id="btn-scale-step-down" onclick="stepThermometer(-1)">−1 °C</button>
+                  <button type="button" class="step-btn warm is-compact" id="btn-scale-step-up" onclick="stepThermometer(1)">+1 °C</button>
+                </div>
+              </div>
+              <p class="input-hint">Кликните по нужному делению на термометре слева (от −15 °C до +15 °C) или сдвиньте отметку кнопками −1 °C / +1 °C.</p>
+            </div>
+
+            <!-- Type 4: Rule Assembly -->
+            <div id="workspace-order" class="assembly-wrap is-hidden">
+              <div class="assembly-zone-card"
+                   id="assembly-drop-zone"
+                   ondragover="handleZoneDragOver(event)"
+                   ondragleave="handleZoneDragLeave(event)"
+                   ondrop="handleZoneDrop(event)">
+                <div class="assembly-zone-header">
+                  <span class="assembly-label" id="assembly-zone-label">Ваше правило (0 из 0)</span>
+                  <button type="button" class="btn-ghost is-hidden" id="btn-clear-words" onclick="clearPlacedWords()">Очистить</button>
+                </div>
+                <div class="word-slot-list" id="assembly-placed-list"></div>
+              </div>
+
+              <div class="word-bank-card">
+                <span class="assembly-label">Доступные блоки слов (клик или перетаскивание)</span>
+                <div class="word-slot-list" id="assembly-bank-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Feedback / Hint / Explanation -->
+          <div class="feedback-panel is-hidden" id="feedback-panel" role="status">
+            <h3 class="feedback-title" id="feedback-title"></h3>
+            <p class="feedback-body" id="feedback-body"></p>
+            <div class="feedback-answer-box is-hidden" id="feedback-answer-box"></div>
+          </div>
+
+          <!-- Actions & Navigation -->
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="btn-check" onclick="submitCurrentTask()">Проверить ответ</button>
+            <div class="nav-btns">
+              <button type="button" class="btn btn-secondary" id="btn-prev" onclick="navigateTask(-1)">← Назад</button>
+              <button type="button" class="btn btn-secondary" id="btn-next" onclick="navigateTask(1)">Следующее →</button>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+
+    <footer class="footer-note">
+      Учебный материал составлен по теме «Проблемное введение отрицательных чисел» (Математика, 6 класс; цели обучения 6.1.1.6 и 6.1.2.10).
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const TASKS = [
+      // =========================================================
+      // ТИП 1: Выбор одного правильного ответа (Задания 1–7)
+      // =========================================================
+      {
+        id: 1,
+        type: 'choice',
+        typeLabel: 'Выбор ответа',
+        question: `Утром термометр показывал +4 °C, а к вечеру температура понизилась на 9 °C. Каким выражением можно записать это изменение и хватит ли чисел выше нуля?`,
+        instruction: `Выберите один верный вариант ответа. При желании проверьте переход через 0 °C на термометре слева.`,
+        options: [
+          `+4 + 9; хватит положительных чисел`,
+          `+4 − 9; чисел выше нуля не хватит, нужен переход через 0 °C`,
+          `9 − 4; температура станет +5 °C`,
+          `4 − 9; температура станет 0 °C`
+        ],
+        correctIndex: 1,
+        hint: `Подумай: если температура понизилась, нужно вычитать из утреннего значения (+4). Сколько делений от +4 до 0 °C и хватит ли их, чтобы опуститься на 9 °C?`,
+        explanation: `Понижение температуры записывается вычитанием: +4 − 9. От +4 °C до 0 °C только 4 деления, а нужно пройти 9, поэтому мы переходим через ноль в область отрицательных чисел (−5 °C).`,
+        demoStart: 4,
+        demoTarget: -5
+      },
+      {
+        id: 2,
+        type: 'choice',
+        typeLabel: 'Выбор ответа',
+        question: `Какое утверждение о числе 0 на шкале термометра является верным?`,
+        instruction: `Выберите одно правильное определение.`,
+        options: [
+          `0 — это самое маленькое положительное число`,
+          `0 — это отрицательное число, потому что при 0 °C замерзает вода`,
+          `0 не является ни положительным, ни отрицательным числом`,
+          `0 нельзя отметить на вертикальной шкале`
+        ],
+        correctIndex: 2,
+        hint: `Вспомни, какую роль играет отметка 0 °C на шкале: она стоит между положительными и отрицательными числами. Относится ли граница к одной из сторон?`,
+        explanation: `Число 0 — точка отсчёта (граница) на шкале термометра. Оно не является ни положительным, ни отрицательным числом.`,
+        demoStart: null,
+        demoTarget: 0
+      },
+      {
+        id: 3,
+        type: 'choice',
+        typeLabel: 'Выбор ответа',
+        question: `Как коротко записать температуру «семь градусов ниже нуля» и к каким числам она относится?`,
+        instruction: `Выберите верную запись и характеристику числа.`,
+        options: [
+          `+7 °C, положительное число`,
+          `7 °C, положительное число`,
+          `−7 °C, отрицательное число`,
+          `0 − 7 °C, ноль градусов`
+        ],
+        correctIndex: 2,
+        hint: `Значения ниже нуля на термометре записывают со специальным знаком перед числом, чтобы отличать их от температуры выше нуля. Какой это знак?`,
+        explanation: `Семь градусов ниже нуля записывают со знаком «минус»: −7 °C. Все числа ниже нуля называются отрицательными.`,
+        demoStart: 0,
+        demoTarget: -7
+      },
+      {
+        id: 4,
+        type: 'choice',
+        typeLabel: 'Выбор ответа',
+        question: `Утром в одном городе было −12 °C, а в другом −4 °C. Где было холоднее и почему?`,
+        instruction: `Сравните два отрицательных значения по положению на шкале.`,
+        options: [
+          `Холоднее там, где −4 °C, потому что число 4 меньше 12`,
+          `Холоднее там, где −12 °C, потому что эта отметка расположена ниже на шкале`,
+          `Температура одинаковая, так как оба числа отрицательные`,
+          `Холоднее там, где −4 °C, потому что она ближе к нулю`
+        ],
+        correctIndex: 1,
+        hint: `Найди на термометре слева отметки −4 °C и −12 °C. Какая из них находится ниже в холодной синей зоне?`,
+        explanation: `Чем ниже расположено число на вертикальном термометре, тем холоднее и тем оно меньше. Отметка −12 °C на 8 делений ниже отметки −4 °C, поэтому −12 °C холоднее.`,
+        demoStart: -4,
+        demoTarget: -12
+      },
+      {
+        id: 5,
+        type: 'choice',
+        typeLabel: 'Выбор ответа',
+        question: `Термометр показывал −5 °C, а затем потеплело на 4 °C. Куда и на сколько делений нужно переместиться по шкале?`,
+        instruction: `Определите направление и число шагов.`,
+        options: [
+          `Вниз на 4 деления`,
+          `Вверх на 5 делений`,
+          `Вверх на 4 деления`,
+          `Вниз на 9 делений`
+        ],
+        correctIndex: 2,
+        hint: `Обрати внимание на слово «потеплело». Когда воздух становится теплее, столбик термометра поднимается или опускается?`,
+        explanation: `Потепление означает повышение температуры — движение вверх по вертикальной шкале на заданное число градусов (на 4 деления вверх: от −5 °C к −1 °C).`,
+        demoStart: -5,
+        demoTarget: -1
+      },
+      {
+        id: 6,
+        type: 'choice',
+        typeLabel: 'Выбор ответа',
+        question: `В каком ряду записаны ТОЛЬКО отрицательные целые числа?`,
+        instruction: `Внимательно проверьте знак каждого числа в ряду.`,
+        options: [
+          `−3; 0; −8`,
+          `−1; −5; −14`,
+          `+2; −6; −10`,
+          `0; +4; +9`
+        ],
+        correctIndex: 1,
+        hint: `Проверь каждый вариант: нет ли там числа 0 или чисел со знаком «плюс»? Помни, что 0 не является отрицательным числом.`,
+        explanation: `В ряду −1; −5; −14 все числа находятся ниже нуля и записаны со знаком «минус». В остальных рядах есть ноль или положительные числа.`,
+        demoStart: null,
+        demoTarget: null
+      },
+      {
+        id: 7,
+        type: 'choice',
+        typeLabel: 'Выбор ответа',
+        question: `Днём термометр показывал −3 °C, а позже температура стала +2 °C. Как изменилась температура?`,
+        instruction: `Посчитайте полный путь по шкале от −3 °C до +2 °C.`,
+        options: [
+          `Похолодало на 5 °C`,
+          `Потеплело на 1 °C`,
+          `Потеплело на 5 °C`,
+          `Похолодало на 1 °C`
+        ],
+        correctIndex: 2,
+        hint: `Посчитай на шкале слева: сколько делений вверх от −3 °C до 0 °C и сколько ещё от 0 °C до +2 °C?`,
+        explanation: `От −3 °C до 0 °C нужно подняться на 3 деления, и от 0 °C до +2 °C — ещё на 2 деления. Всего вверх на 3 + 2 = 5 делений, значит, потеплело на 5 °C.`,
+        demoStart: -3,
+        demoTarget: 2
+      },
+
+      // =========================================================
+      // ТИП 2: Задания с самостоятельным вводом ответа (Задания 8–14)
+      // =========================================================
+      {
+        id: 8,
+        type: 'input',
+        typeLabel: 'Ввод числа',
+        question: `Утром температура была +4 °C, а к вечеру понизилась на 9 °C. Какую температуру стал показывать термометр?`,
+        instruction: `Введите целое число (например: −5 или +5). Используйте термометр слева для проверки шагов.`,
+        inputLabel: `Вечерняя температура (°C):`,
+        acceptedValues: [-5],
+        displayAnswer: `−5 °C`,
+        hint: `Поставь термометр на +4 °C и отсчитай 9 делений вниз: 4 деления до 0 °C и сколько делений ещё останется ниже нуля?`,
+        explanation: `+4 − 9 = −5. Сначала спускаемся на 4 деления до нуля, затем ещё на 5 делений ниже нуля — получаем −5 °C.`,
+        demoStart: 4,
+        demoTarget: -5
+      },
+      {
+        id: 9,
+        type: 'input',
+        typeLabel: 'Ввод числа',
+        question: `На термометре было −5 °C. Потом похолодало ещё на 3 °C. Какой стала температура?`,
+        instruction: `Введите итоговое значение температуры со знаком.`,
+        inputLabel: `Новая температура (°C):`,
+        acceptedValues: [-8],
+        displayAnswer: `−8 °C`,
+        hint: `Слово «похолодало» означает движение вниз от отметки −5 °C ещё на 3 деления в сторону мороза.`,
+        explanation: `−5 − 3 = −8. От −5 °C отсчитываем 3 деления вниз по шкале и останавливаемся на −8 °C.`,
+        demoStart: -5,
+        demoTarget: -8
+      },
+      {
+        id: 10,
+        type: 'input',
+        typeLabel: 'Ввод числа',
+        question: `При температуре −8 °C потеплело на 5 °C. Какую температуру теперь покажет термометр?`,
+        instruction: `Введите целое число со знаком.`,
+        inputLabel: `Температура после потепления (°C):`,
+        acceptedValues: [-3],
+        displayAnswer: `−3 °C`,
+        hint: `От −8 °C двигайся вверх на 5 делений. Хватит ли этих 5 шагов, чтобы дойти до нуля, или останемся ниже нуля?`,
+        explanation: `−8 + 5 = −3. Поднимаемся от −8 °C вверх на 5 делений и останавливаемся на −3 °C (до нуля не хватило 3 делений).`,
+        demoStart: -8,
+        demoTarget: -3
+      },
+      {
+        id: 11,
+        type: 'input',
+        typeLabel: 'Ввод числа',
+        question: `Ночью было −6 °C, а к полудню потеплело на 10 °C. Какая температура установилась днём?`,
+        instruction: `Введите ответ (знак + можно писать или не писать).`,
+        inputLabel: `Дневная температура (°C):`,
+        acceptedValues: [4],
+        displayAnswer: `+4 °C`,
+        hint: `От −6 °C поднимись вверх на 6 делений до 0 °C. Сколько делений из 10 останется пройти вверх выше нуля?`,
+        explanation: `−6 + 10 = +4. До нуля проходим 6 делений, а оставшиеся 10 − 6 = 4 деления поднимают нас в тёплую зону на +4 °C.`,
+        demoStart: -6,
+        demoTarget: 4
+      },
+      {
+        id: 12,
+        type: 'input',
+        typeLabel: 'Ввод числа',
+        question: `В морозильной камере −14 °C, а на балконе −6 °C. На сколько градусов в морозильной камере холоднее, чем на балконе?`,
+        instruction: `Введите положительное число градусов (разницу между отметками).`,
+        inputLabel: `Разница в градусах (°C):`,
+        acceptedValues: [8],
+        displayAnswer: `8 °C`,
+        hint: `Посчитай на шкале слева, сколько делений (шагов по 1 °C) находится между отметками −14 °C и −6 °C.`,
+        explanation: `Между −14 °C и −6 °C ровно 14 − 6 = 8 делений по одному градусу. Значит, в морозильной камере холоднее на 8 °C.`,
+        demoStart: -6,
+        demoTarget: -14
+      },
+      {
+        id: 13,
+        type: 'input',
+        typeLabel: 'Ввод числа',
+        question: `Утром термометр показывал +2 °C. Сначала похолодало на 7 °C, а потом потеплело на 4 °C. Какую температуру он покажет в итоге?`,
+        instruction: `Выполните два перехода на термометре слева и введите итоговую температуру.`,
+        inputLabel: `Итоговая температура (°C):`,
+        acceptedValues: [-1],
+        displayAnswer: `−1 °C`,
+        hint: `Решай по шагам: сначала от +2 °C опустись вниз на 7 делений (куда попадёшь?), а затем от этой точки поднимись вверх на 4 деления.`,
+        explanation: `Первый шаг: +2 − 7 = −5 °C. Второй шаг: −5 + 4 = −1 °C. Итоговая температура равна −1 °C.`,
+        demoStart: 2,
+        demoTarget: -1
+      },
+      {
+        id: 14,
+        type: 'input',
+        typeLabel: 'Ввод числа',
+        question: `Температура воздуха была −11 °C. На сколько градусов должно потеплеть, чтобы термометр показал ровно 0 °C?`,
+        instruction: `Введите число градусов потепления.`,
+        inputLabel: `На сколько градусов потеплеет (°C):`,
+        acceptedValues: [11],
+        displayAnswer: `11 °C`,
+        hint: `Посчитай, сколько делений нужно пройти вверх от отметки −11 °C до отметки 0 °C.`,
+        explanation: `От −11 °C до 0 °C ровно 11 делений вверх (−11 + 11 = 0). Значит, должно потеплеть на 11 °C.`,
+        demoStart: -11,
+        demoTarget: 0
+      },
+
+      // =========================================================
+      // ТИП 3: Интерактивные задания с отметкой точки на шкале (Задания 15–21)
+      // =========================================================
+      {
+        id: 15,
+        type: 'scale',
+        typeLabel: 'Отметка на шкале',
+        question: `Отметьте на шкале термометра температуру шесть градусов ниже нуля (−6 °C).`,
+        instruction: `Нажмите на нужное деление на термометре слева (или воспользуйтесь кнопками −1 °C / +1 °C), затем нажмите «Проверить точку».`,
+        startTemp: 0,
+        targetTemp: -6,
+        hint: `Значение «ниже нуля» находится в холодной синей зоне под отметкой 0 °C. Отсчитай от нуля ровно 6 делений вниз.`,
+        explanation: `Шесть градусов ниже нуля — это отметка −6 °C, расположенная на 6 делений ниже 0 °C.`
+      },
+      {
+        id: 16,
+        type: 'scale',
+        typeLabel: 'Отметка на шкале',
+        question: `Отметьте на термометре температуру, которая на 4 °C холоднее, чем +1 °C.`,
+        instruction: `Начальная отметка +1 °C показана на шкале. Переместите указатель на нужное деление.`,
+        startTemp: 1,
+        targetTemp: -3,
+        hint: `От +1 °C нужно сделать 4 шага вниз: 1 шаг до 0 °C и ещё 3 шага ниже нуля.`,
+        explanation: `+1 − 4 = −3. Спускаясь на 4 деления вниз от +1 °C, попадаем на отметку −3 °C.`
+      },
+      {
+        id: 17,
+        type: 'scale',
+        typeLabel: 'Отметка на шкале',
+        question: `Начальная температура была −7 °C, затем похолодало ещё на 5 °C. Отметьте новую температуру на термометре.`,
+        instruction: `Спуститесь по шкале от −7 °C и выберите итоговую отметку.`,
+        startTemp: -7,
+        targetTemp: -12,
+        hint: `От −7 °C при похолодании нужно двигаться вниз ещё на 5 делений глубже в морозную область.`,
+        explanation: `−7 − 5 = −12. Пять делений вниз от −7 °C приводят к отметке −12 °C.`
+      },
+      {
+        id: 18,
+        type: 'scale',
+        typeLabel: 'Отметка на шкале',
+        question: `Отметьте на шкале температуру после того, как от −4 °C потеплело на 9 °C.`,
+        instruction: `Отсчитайте 9 делений вверх от −4 °C и отметьте результат на термометре.`,
+        startTemp: -4,
+        targetTemp: 5,
+        hint: `При потеплении идём вверх: от −4 °C пройдём 4 деления до 0 °C, а сколько из 9 останется пройти выше нуля?`,
+        explanation: `−4 + 9 = +5. Поднимаемся на 4 деления до нуля и ещё на 5 делений выше нуля — останавливаемся на +5 °C.`
+      },
+      {
+        id: 19,
+        type: 'scale',
+        typeLabel: 'Отметка на шкале',
+        question: `На термометре была температура +8 °C. Отметьте температуру, которая находится на таком же расстоянии от нуля, но ниже нуля.`,
+        instruction: `Выберите на шкале термометра число, противоположное +8.`,
+        startTemp: 8,
+        targetTemp: -8,
+        hint: `От 0 °C до +8 °C ровно 8 делений вверх. Отсчитай столько же делений от 0 °C вниз.`,
+        explanation: `На таком же расстоянии от нуля (8 делений), но ниже нуля находится отметка −8 °C.`
+      },
+      {
+        id: 20,
+        type: 'scale',
+        typeLabel: 'Отметка на шкале',
+        question: `Утром было +3 °C, днём потеплело на 4 °C, а к ночи похолодало на 11 °C. Отметьте ночную температуру на термометре.`,
+        instruction: `Проследите оба изменения на шкале от +3 °C и выберите итоговую точку.`,
+        startTemp: 3,
+        targetTemp: -4,
+        hint: `Сначала поднимись от +3 °C на 4 деления вверх (получишь +7 °C), а потом от +7 °C спустись на 11 делений вниз через ноль.`,
+        explanation: `+3 + 4 = +7 °C, затем +7 − 11 = −4 °C. Семь делений до нуля и ещё четыре ниже нуля дают отметку −4 °C.`
+      },
+      {
+        id: 21,
+        type: 'scale',
+        typeLabel: 'Отметка на шкале',
+        question: `Температура была −6 °C, затем потеплело на 6 °C. Отметьте полученную температуру на шкале.`,
+        instruction: `Передвиньте указатель на полученную температуру на термометре слева.`,
+        startTemp: -6,
+        targetTemp: 0,
+        hint: `Если от −6 °C подняться вверх ровно на 6 делений, на какой важной отметке остановится столбик термометра?`,
+        explanation: `−6 + 6 = 0 °C. Потепление на 6 градусов поднимает температуру от −6 °C ровно до границы отсчёта — 0 °C.`
+      },
+
+      // =========================================================
+      // ТИП 4: Задания на сборку правил и определений (Задания 22–28)
+      // =========================================================
+      {
+        id: 22,
+        type: 'order',
+        typeLabel: 'Сборка правила',
+        question: `Соберите определение отрицательных чисел в правильном порядке.`,
+        instruction: `Нажимайте на блоки слов (или перетаскивайте их) в верхнее поле по смыслу.`,
+        correctBlocks: [
+          `Числа,`,
+          `расположенные`,
+          `на шкале`,
+          `ниже нуля,`,
+          `называются`,
+          `отрицательными.`
+        ],
+        shuffledOrder: [3, 0, 5, 1, 4, 2],
+        hint: `Начни с главного слова «Числа,», далее уточни, где они находятся на шкале, и закончи выводом «называются отрицательными.»`,
+        explanation: `Верное определение: «Числа, расположенные на шкале ниже нуля, называются отрицательными.»`
+      },
+      {
+        id: 23,
+        type: 'order',
+        typeLabel: 'Сборка правила',
+        question: `Соберите правило о положении и знаке числа ноль.`,
+        instruction: `Расставьте все фрагменты фразы в верной последовательности.`,
+        correctBlocks: [
+          `Число ноль`,
+          `не является`,
+          `ни положительным,`,
+          `ни отрицательным`,
+          `числом.`
+        ],
+        shuffledOrder: [2, 0, 4, 1, 3],
+        hint: `После начала «Число ноль не является» идёт парное сравнение «ни ..., ни ...».`,
+        explanation: `Верное правило: «Число ноль не является ни положительным, ни отрицательным числом.»`
+      },
+      {
+        id: 24,
+        type: 'order',
+        typeLabel: 'Сборка правила',
+        question: `Соберите правило о том, как на шкале показывают потепление.`,
+        instruction: `Составьте связное математическое утверждение из блоков.`,
+        correctBlocks: [
+          `При потеплении`,
+          `движение`,
+          `по вертикальной шкале`,
+          `идёт вверх,`,
+          `а число`,
+          `увеличивается.`
+        ],
+        shuffledOrder: [4, 1, 0, 5, 2, 3],
+        hint: `Начни с условия «При потеплении», затем опиши направление движения по шкале и то, как меняется число.`,
+        explanation: `Верное правило: «При потеплении движение по вертикальной шкале идёт вверх, а число увеличивается.»`
+      },
+      {
+        id: 25,
+        type: 'order',
+        typeLabel: 'Сборка правила',
+        question: `Соберите правило о том, как действовать на шкале при похолодании.`,
+        instruction: `Расположите блоки в правильном порядке.`,
+        correctBlocks: [
+          `При похолодании`,
+          `мы движемся`,
+          `вниз по шкале`,
+          `и вычитаем`,
+          `градусы.`
+        ],
+        shuffledOrder: [3, 1, 4, 0, 2],
+        hint: `Начни со слов «При похолодании», потом опиши направление движения, а в конце — математическое действие.`,
+        explanation: `Верное правило: «При похолодании мы движемся вниз по шкале и вычитаем градусы.»`
+      },
+      {
+        id: 26,
+        type: 'order',
+        typeLabel: 'Сборка правила',
+        question: `Соберите правило сравнения температур на термометре.`,
+        instruction: `Используйте конструкцию «Чем ниже ..., тем ...».`,
+        correctBlocks: [
+          `Чем ниже`,
+          `температура`,
+          `на шкале термометра,`,
+          `тем холоднее`,
+          `и меньше`,
+          `это число.`
+        ],
+        shuffledOrder: [2, 4, 0, 5, 1, 3],
+        hint: `Первая часть начинается с «Чем ниже» и описывает положение температуры на шкале; вторая начинается с «тем холоднее».`,
+        explanation: `Верное правило: «Чем ниже температура на шкале термометра, тем холоднее и меньше это число.» Например, −12 < −4.`
+      },
+      {
+        id: 27,
+        type: 'order',
+        typeLabel: 'Сборка правила',
+        question: `Соберите правило записи температуры ниже нуля.`,
+        instruction: `Расставьте слова в точном порядке.`,
+        correctBlocks: [
+          `Температуру`,
+          `ниже нуля`,
+          `записывают`,
+          `со знаком`,
+          `«минус»`,
+          `перед числом.`
+        ],
+        shuffledOrder: [4, 0, 2, 5, 1, 3],
+        hint: `Начни со слова «Температуру», уточни какую («ниже нуля»), затем опиши способ записи и место знака.`,
+        explanation: `Верное правило: «Температуру ниже нуля записывают со знаком «минус» перед числом.» Например: −5 °C.`
+      },
+      {
+        id: 28,
+        type: 'order',
+        typeLabel: 'Сборка правила',
+        question: `Соберите определение множества целых чисел.`,
+        instruction: `Соедините все группы чисел в итоговое определение.`,
+        correctBlocks: [
+          `Натуральные числа,`,
+          `противоположные им`,
+          `отрицательные числа`,
+          `и ноль`,
+          `образуют`,
+          `целые числа.`
+        ],
+        shuffledOrder: [3, 1, 5, 0, 4, 2],
+        hint: `Перечисли три составляющие (натуральные числа, противоположные им отрицательные числа и ноль), а затем заверши словами «образуют целые числа.»`,
+        explanation: `Верное определение: «Натуральные числа, противоположные им отрицательные числа и ноль образуют целые числа.»`
+      }
+    ];
+
+    // Application State
+    let appState = {
+      currentTaskId: 1,
+      activeFilter: 'all',
+      thermoTemp: 0,
+      showSummary: false,
+      tasks: {}
+    };
+
+    let dragWordToken = null;
+
+    function createDefaultTaskState(task) {
+      return {
+        status: 'unanswered', // 'unanswered' | 'retry' | 'correct' | 'failed'
+        attempts: 0,
+        earnedPoints: 0,
+        selectedOption: null,
+        wrongOptions: [],
+        inputValue: '',
+        pickedScaleTemp: null,
+        placedIndices: [],
+        lastValidationMsg: ''
+      };
+    }
+
+    function ensureAllTaskStates() {
+      for (let i = 0; i < TASKS.length; i++) {
+        const t = TASKS[i];
+        if (!appState.tasks[t.id]) {
+          appState.tasks[t.id] = createDefaultTaskState(t);
+        }
+      }
+    }
+
+    function getTaskById(id) {
+      for (let i = 0; i < TASKS.length; i++) {
+        if (TASKS[i].id === id) return TASKS[i];
+      }
+      return TASKS[0];
+    }
+
+    function formatSignedTemp(val) {
+      if (val > 0) return `+${val} °C`;
+      if (val < 0) return `−${Math.abs(val)} °C`;
+      return `0 °C`;
+    }
+
+    function formatSignedNumber(val) {
+      if (val > 0) return `+${val}`;
+      if (val < 0) return `−${Math.abs(val)}`;
+      return `0`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore transient host errors
+        }
+      }
+    }
+
+    // Build the 31 thermometer rows once (+15 down to -15)
+    function buildThermometerRows() {
+      const container = document.getElementById('degree-rows');
+      if (!container) return;
+      let html = '';
+      for (let deg = 15; deg >= -15; deg--) {
+        const isMajor = (deg % 5 === 0);
+        const zoneClass = deg > 0 ? 'is-warm-zone' : (deg < 0 ? 'is-cold-zone' : 'is-zero-row');
+        const majorClass = isMajor ? 'is-major' : '';
+        const label = deg > 0 ? `+${deg}` : (deg < 0 ? `−${Math.abs(deg)}` : `0 °C`);
+        const zeroNote = deg === 0 ? `<span class="zero-word">Граница отсчёта</span>` : '';
+        html += `
+          <button type="button"
+                  class="degree-row ${zoneClass} ${majorClass}"
+                  data-deg="${deg}"
+                  role="option"
+                  aria-selected="false"
+                  aria-label="${deg > 0 ? `плюс ${deg}` : (deg < 0 ? `минус ${Math.abs(deg)}` : `ноль`)} градусов Цельсия"
+                  onclick="handleThermometerClick(${deg})">
+            <span class="tick-mark" aria-hidden="true"></span>
+            <span class="tick-label">${label}</span>
+            <span class="row-badges" id="row-badges-${deg}">${zeroNote}</span>
+          </button>
+        `;
+      }
+      container.innerHTML = html;
+      setupThermometerDrag();
+    }
+
+    function setupThermometerDrag() {
+      const shell = document.getElementById('thermo-scale-shell');
+      const rowsEl = document.getElementById('degree-rows');
+      if (!shell || !rowsEl) return;
+
+      let dragging = false;
+
+      function pickFromPointer(clientY) {
+        const rect = rowsEl.getBoundingClientRect();
+        if (rect.height <= 0) return;
+        const ratio = (clientY - rect.top) / rect.height;
+        const clamped = Math.max(0, Math.min(1, ratio));
+        const deg = Math.round(15 - clamped * 30);
+        handleThermometerClick(deg);
+      }
+
+      rowsEl.addEventListener('pointerdown', function (e) {
+        const task = getTaskById(appState.currentTaskId);
+        const ts = appState.tasks[task.id];
+        if (task.type === 'scale' && (ts.status === 'correct' || ts.status === 'failed')) {
+          return;
+        }
+        dragging = true;
+        if (rowsEl.setPointerCapture) {
+          try { rowsEl.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        pickFromPointer(e.clientY);
+      });
+
+      rowsEl.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        pickFromPointer(e.clientY);
+      });
+
+      rowsEl.addEventListener('pointerup', function () {
+        dragging = false;
+      });
+      rowsEl.addEventListener('pointercancel', function () {
+        dragging = false;
+      });
+    }
+
+    function handleThermometerClick(deg) {
+      const clamped = Math.max(-15, Math.min(15, deg));
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+
+      if (task.type === 'scale') {
+        if (ts.status === 'correct' || ts.status === 'failed') {
+          return;
+        }
+        ts.pickedScaleTemp = clamped;
+        ts.lastValidationMsg = '';
+      }
+
+      appState.thermoTemp = clamped;
+      renderThermometer();
+      if (task.type === 'scale') {
+        renderScaleTaskControls();
+        renderFeedback();
+      }
+      persistState();
+    }
+
+    function setThermometer(deg) {
+      handleThermometerClick(deg);
+    }
+
+    function stepThermometer(delta) {
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      const base = (task.type === 'scale' && ts.pickedScaleTemp !== null)
+        ? ts.pickedScaleTemp
+        : appState.thermoTemp;
+      handleThermometerClick(base + delta);
+    }
+
+    function renderThermometer() {
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+
+      const isScaleTask = task.type === 'scale';
+      const isFinished = ts.status === 'correct' || ts.status === 'failed';
+
+      let displayDeg = appState.thermoTemp;
+      if (isScaleTask) {
+        if (ts.pickedScaleTemp !== null) {
+          displayDeg = ts.pickedScaleTemp;
+        } else {
+          displayDeg = task.startTemp;
+        }
+      }
+
+      // Panel highlight & mode pill
+      const panel = document.getElementById('thermo-panel');
+      const modePill = document.getElementById('thermo-mode-pill');
+      const helperNote = document.getElementById('thermo-helper-note');
+      if (panel) {
+        panel.classList.toggle('mode-answer', isScaleTask && !isFinished);
+      }
+      if (modePill) {
+        modePill.textContent = isScaleTask ? 'Режим ответа · Нажмите шкалу' : 'Модель для счёта';
+        modePill.classList.toggle('is-active', isScaleTask && !isFinished);
+      }
+      if (helperNote) {
+        if (isScaleTask && !isFinished) {
+          helperNote.textContent = `Выберите температуру на шкале (или кнопками −1 °C / +1 °C), затем нажмите «Проверить точку».`;
+        } else {
+          helperNote.textContent = `Нажмите на любое деление или используйте кнопки −1 °C / +1 °C, чтобы отсчитывать шаги вверх (потепление) и вниз (похолодание).`;
+        }
+      }
+
+      // Readout card
+      const readout = document.getElementById('thermo-readout');
+      const tempEl = document.getElementById('readout-temp');
+      const zoneEl = document.getElementById('readout-zone');
+      const subEl = document.getElementById('readout-sub');
+      if (readout && tempEl && zoneEl && subEl) {
+        readout.classList.remove('is-warm', 'is-cold', 'is-zero');
+        tempEl.textContent = formatSignedTemp(displayDeg);
+        if (displayDeg > 0) {
+          readout.classList.add('is-warm');
+          zoneEl.textContent = `Положительное · Выше нуля`;
+          subEl.textContent = `На ${displayDeg} °C теплее нуля`;
+        } else if (displayDeg < 0) {
+          readout.classList.add('is-cold');
+          zoneEl.textContent = `Отрицательное · Ниже нуля`;
+          subEl.textContent = `На ${Math.abs(displayDeg)} °C холоднее нуля`;
+        } else {
+          readout.classList.add('is-zero');
+          zoneEl.textContent = `Точка отсчёта (ноль)`;
+          subEl.textContent = `Ни положительное, ни отрицательное`;
+        }
+      }
+
+      // Mercury column height & bulb color
+      const mercury = document.getElementById('tube-mercury');
+      const bulb = document.getElementById('tube-bulb');
+      const track = document.getElementById('tube-track');
+      if (mercury && track) {
+        const pct = ((displayDeg + 15) / 30) * 100;
+        mercury.style.height = `${Math.max(2, Math.min(100, pct))}%`;
+        mercury.style.backgroundSize = `100% ${track.offsetHeight || 500}px`;
+      }
+      if (bulb) {
+        bulb.classList.remove('is-warm', 'is-cold', 'is-zero');
+        if (displayDeg > 0) bulb.classList.add('is-warm');
+        else if (displayDeg < 0) bulb.classList.add('is-cold');
+        else bulb.classList.add('is-zero');
+      }
+
+      // Step buttons disabled state on finished scale task
+      const btnDown = document.getElementById('btn-step-down');
+      const btnZero = document.getElementById('btn-step-zero');
+      const btnUp = document.getElementById('btn-step-up');
+      const lockThermo = isScaleTask && isFinished;
+      if (btnDown) btnDown.disabled = lockThermo || displayDeg <= -15;
+      if (btnZero) btnZero.disabled = lockThermo;
+      if (btnUp) btnUp.disabled = lockThermo || displayDeg >= 15;
+
+      // Update 31 rows
+      const startMarker = isScaleTask ? task.startTemp : (isFinished && task.demoStart !== undefined ? task.demoStart : null);
+      const revealTarget = (isScaleTask && isFinished) ? task.targetTemp : (isFinished && task.demoTarget !== undefined ? task.demoTarget : null);
+
+      for (let deg = -15; deg <= 15; deg++) {
+        const row = document.querySelector(`.degree-row[data-deg="${deg}"]`);
+        const badgesEl = document.getElementById(`row-badges-${deg}`);
+        if (!row || !badgesEl) continue;
+
+        const isSelected = (deg === displayDeg);
+        const isStart = (startMarker !== null && deg === startMarker);
+        const isTarget = (revealTarget !== null && deg === revealTarget);
+
+        row.classList.toggle('is-selected', isSelected);
+        row.classList.toggle('is-start-mark', isStart);
+        row.classList.toggle('is-target-reveal', isTarget);
+        row.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+
+        let badgesHtml = '';
+        if (deg === 0 && !isSelected && !isStart && !isTarget) {
+          badgesHtml += `<span class="zero-word">Граница отсчёта</span>`;
+        }
+        if (isStart && !isSelected && !isTarget) {
+          badgesHtml += `<span class="badge-pin start">Старт</span>`;
+        }
+        if (isTarget) {
+          badgesHtml += `<span class="badge-pin target">Верно: ${formatSignedTemp(deg)}</span>`;
+        } else if (isSelected) {
+          const zoneBadge = deg > 0 ? 'warm' : (deg < 0 ? 'cold' : '');
+          const pinText = isScaleTask
+            ? (ts.pickedScaleTemp !== null ? `Выбор: ${formatSignedNumber(deg)}` : `Старт: ${formatSignedNumber(deg)}`)
+            : `${formatSignedTemp(deg)}`;
+          badgesHtml += `<span class="badge-pin ${zoneBadge}">${pinText}</span>`;
+        }
+        badgesEl.innerHTML = badgesHtml;
+      }
+    }
+
+    // Header Stats & Progress
+    function renderStats() {
+      let completedCount = 0;
+      let totalScore = 0;
+      let correctCount = 0;
+
+      for (let i = 0; i < TASKS.length; i++) {
+        const ts = appState.tasks[TASKS[i].id];
+        if (ts.status === 'correct' || ts.status === 'failed') {
+          completedCount++;
+        }
+        if (ts.status === 'correct') {
+          correctCount++;
+        }
+        totalScore += ts.earnedPoints;
+      }
+
+      const pct = Math.round((completedCount / TASKS.length) * 100);
+      const progressEl = document.getElementById('stat-progress');
+      const percentEl = document.getElementById('progress-percent');
+      const fillEl = document.getElementById('progress-fill');
+      const scoreEl = document.getElementById('stat-score');
+      const accEl = document.getElementById('stat-accuracy');
+      const masteredEl = document.getElementById('stat-mastered');
+
+      if (progressEl) progressEl.textContent = `${completedCount} из ${TASKS.length}`;
+      if (percentEl) percentEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (scoreEl) scoreEl.textContent = `${totalScore} / 56`;
+      if (masteredEl) masteredEl.textContent = `Верно: ${correctCount}`;
+      if (accEl) {
+        if (completedCount === 0) {
+          accEl.textContent = `Точность: —`;
+        } else {
+          const acc = Math.round((correctCount / completedCount) * 100);
+          accEl.textContent = `Точность: ${acc}%`;
+        }
+      }
+
+      if (completedCount === TASKS.length) {
+        appState.showSummary = true;
+      }
+      renderSummary();
+    }
+
+    function renderSummary() {
+      const card = document.getElementById('summary-card');
+      const grid = document.getElementById('summary-grid');
+      const title = document.getElementById('summary-title');
+      const sub = document.getElementById('summary-subtitle');
+      if (!card || !grid) return;
+
+      card.classList.toggle('is-hidden', !appState.showSummary);
+      if (!appState.showSummary) return;
+
+      const types = [
+        { key: 'choice', name: `1. Выбор ответа` },
+        { key: 'input', name: `2. Ввод числа` },
+        { key: 'scale', name: `3. Отметка на шкале` },
+        { key: 'order', name: `4. Сборка правил` }
+      ];
+
+      let completedAll = 0;
+      let totalPts = 0;
+      let html = '';
+
+      for (let t = 0; t < types.length; t++) {
+        const group = types[t];
+        let done = 0;
+        let ok = 0;
+        let pts = 0;
+        for (let i = 0; i < TASKS.length; i++) {
+          if (TASKS[i].type === group.key) {
+            const ts = appState.tasks[TASKS[i].id];
+            if (ts.status === 'correct' || ts.status === 'failed') done++;
+            if (ts.status === 'correct') ok++;
+            pts += ts.earnedPoints;
+          }
+        }
+        completedAll += done;
+        totalPts += pts;
+        html += `
+          <div class="summary-type-tile">
+            <span class="summary-type-name">${group.name}</span>
+            <span class="summary-type-score">${ok} из 7 верно</span>
+            <span class="stat-caption">Выполнено: ${done}/7 · Баллы: ${pts}/14</span>
+          </div>
+        `;
+      }
+
+      grid.innerHTML = html;
+      if (title && sub) {
+        if (completedAll === TASKS.length) {
+          const gradeMsg = totalPts >= 48
+            ? `Отличный результат! Вы уверенно работаете со шкалой и отрицательными числами.`
+            : (totalPts >= 34
+              ? `Хорошая работа! Проверьте задания, где пригодилась вторая попытка.`
+              : `Тренажёр завершён. Потренируйтесь ещё раз, опираясь на переходы через 0 °C.`);
+          title.textContent = `Все 28 заданий выполнены · ${totalPts} из 56 баллов`;
+          sub.textContent = gradeMsg;
+        } else {
+          title.textContent = `Промежуточные итоги · ${totalPts} из 56 баллов`;
+          sub.textContent = `Выполнено ${completedAll} из 28 заданий. Продолжайте движение по карте заданий.`;
+        }
+      }
+    }
+
+    function toggleSummary() {
+      appState.showSummary = !appState.showSummary;
+      renderSummary();
+      persistState();
+    }
+
+    // Filter & 28-Task Map
+    function setFilter(filterKey) {
+      appState.activeFilter = filterKey;
+      const btns = document.querySelectorAll('.filter-btn');
+      for (let i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('is-active', btns[i].dataset.filter === filterKey);
+      }
+
+      if (filterKey !== 'all') {
+        const current = getTaskById(appState.currentTaskId);
+        if (current.type !== filterKey) {
+          for (let i = 0; i < TASKS.length; i++) {
+            if (TASKS[i].type === filterKey) {
+              appState.currentTaskId = TASKS[i].id;
+              break;
+            }
+          }
+        }
+      }
+      renderAll();
+      persistState();
+    }
+
+    function renderTaskMap() {
+      const grid = document.getElementById('task-grid');
+      if (!grid) return;
+
+      let html = '';
+      for (let i = 0; i < TASKS.length; i++) {
+        const task = TASKS[i];
+        const ts = appState.tasks[task.id];
+        const isCurrent = task.id === appState.currentTaskId;
+        const isDimmed = appState.activeFilter !== 'all' && task.type !== appState.activeFilter;
+
+        let statusClass = '';
+        if (ts.status === 'correct') {
+          statusClass = ts.attempts === 1 ? 'is-correct-1' : 'is-correct-2';
+        } else if (ts.status === 'retry') {
+          statusClass = 'is-retry';
+        } else if (ts.status === 'failed') {
+          statusClass = 'is-failed';
+        }
+
+        html += `
+          <button type="button"
+                  class="task-dot ${statusClass} ${isCurrent ? 'is-current' : ''} ${isDimmed ? 'is-dimmed' : ''}"
+                  onclick="selectTask(${task.id})"
+                  aria-label="Задание ${task.id}: ${task.typeLabel}">
+            ${task.id}
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function selectTask(taskId) {
+      appState.currentTaskId = taskId;
+      const task = getTaskById(taskId);
+      if (task.type === 'scale') {
+        const ts = appState.tasks[task.id];
+        appState.thermoTemp = ts.pickedScaleTemp !== null ? ts.pickedScaleTemp : task.startTemp;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function getFilteredTaskIds() {
+      const ids = [];
+      for (let i = 0; i < TASKS.length; i++) {
+        if (appState.activeFilter === 'all' || TASKS[i].type === appState.activeFilter) {
+          ids.push(TASKS[i].id);
+        }
+      }
+      return ids;
+    }
+
+    function navigateTask(delta) {
+      const ids = getFilteredTaskIds();
+      const idx = ids.indexOf(appState.currentTaskId);
+      if (idx === -1) {
+        if (ids.length > 0) selectTask(ids[0]);
+        return;
+      }
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < ids.length) {
+        selectTask(ids[nextIdx]);
+      }
+    }
+
+    // Active Task Rendering
+    function renderCurrentTask() {
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      const isFinished = ts.status === 'correct' || ts.status === 'failed';
+
+      const numChip = document.getElementById('task-number-chip');
+      const typeChip = document.getElementById('task-type-chip');
+      const attemptChip = document.getElementById('task-attempt-chip');
+      const qEl = document.getElementById('task-question');
+      const instEl = document.getElementById('task-instruction');
+      const checkBtn = document.getElementById('btn-check');
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+
+      if (numChip) numChip.textContent = `Задание ${task.id} из 28`;
+      if (typeChip) typeChip.textContent = task.typeLabel;
+      if (qEl) qEl.textContent = task.question;
+      if (instEl) instEl.textContent = task.instruction;
+
+      if (attemptChip) {
+        attemptChip.className = 'chip';
+        if (ts.status === 'correct') {
+          attemptChip.classList.add('done-ok');
+          attemptChip.textContent = ts.attempts === 1 ? `Верно с 1-й попытки (+2 б.)` : `Верно со 2-й попытки (+1 б.)`;
+        } else if (ts.status === 'failed') {
+          attemptChip.classList.add('done-fail');
+          attemptChip.textContent = `Обе попытки неверны (0 б.)`;
+        } else if (ts.status === 'retry') {
+          attemptChip.classList.add('attempt-2');
+          attemptChip.textContent = `Попытка 2 из 2`;
+        } else {
+          attemptChip.classList.add('attempt-1');
+          attemptChip.textContent = `Попытка 1 из 2`;
+        }
+      }
+
+      if (checkBtn) {
+        checkBtn.disabled = isFinished;
+        if (ts.status === 'retry') {
+          checkBtn.textContent = task.type === 'scale' ? `Проверить точку (попытка 2)` : `Проверить ещё раз (попытка 2)`;
+        } else if (isFinished) {
+          checkBtn.textContent = `Задание завершено`;
+        } else {
+          checkBtn.textContent = task.type === 'scale' ? `Проверить точку на шкале` : `Проверить ответ`;
+        }
+      }
+
+      const ids = getFilteredTaskIds();
+      const idx = ids.indexOf(task.id);
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx === -1 || idx >= ids.length - 1;
+
+      const wsChoice = document.getElementById('workspace-choice');
+      const wsInput = document.getElementById('workspace-input');
+      const wsScale = document.getElementById('workspace-scale');
+      const wsOrder = document.getElementById('workspace-order');
+
+      if (wsChoice) wsChoice.classList.toggle('is-hidden', task.type !== 'choice');
+      if (wsInput) wsInput.classList.toggle('is-hidden', task.type !== 'input');
+      if (wsScale) wsScale.classList.toggle('is-hidden', task.type !== 'scale');
+      if (wsOrder) wsOrder.classList.toggle('is-hidden', task.type !== 'order');
+
+      if (task.type === 'choice' && wsChoice) {
+        renderChoiceWorkspace(task, ts, wsChoice);
+      } else if (task.type === 'input' && wsInput) {
+        renderInputWorkspace(task, ts);
+      } else if (task.type === 'scale' && wsScale) {
+        renderScaleWorkspace(task, ts);
+      } else if (task.type === 'order' && wsOrder) {
+        renderOrderWorkspace(task, ts);
+      }
+
+      renderFeedback();
+    }
+
+    // Type 1 Renderer
+    function renderChoiceWorkspace(task, ts, container) {
+      const letters = ['А', 'Б', 'В', 'Г'];
+      const isFinished = ts.status === 'correct' || ts.status === 'failed';
+      let html = '';
+      for (let i = 0; i < task.options.length; i++) {
+        const isSelected = ts.selectedOption === i;
+        const isWrongTried = ts.wrongOptions.indexOf(i) !== -1;
+        const isCorrectReveal = isFinished && i === task.correctIndex;
+        const disabled = isFinished || isWrongTried;
+
+        let cls = 'option-card';
+        if (isCorrectReveal) cls += ' is-correct-reveal';
+        else if (isWrongTried) cls += ' is-wrong-tried';
+        else if (isSelected) cls += ' is-selected';
+
+        html += `
+          <button type="button"
+                  class="${cls}"
+                  ${disabled ? 'disabled' : ''}
+                  aria-pressed="${isSelected ? 'true' : 'false'}"
+                  onclick="selectChoiceOption(${i})">
+            <span class="option-letter">${letters[i]}</span>
+            <span>${escapeHtml(task.options[i])}</span>
+          </button>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function selectChoiceOption(index) {
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      if (ts.status === 'correct' || ts.status === 'failed') return;
+      if (ts.wrongOptions.indexOf(index) !== -1) return;
+
+      ts.selectedOption = index;
+      ts.lastValidationMsg = '';
+      renderCurrentTask();
+      persistState();
+    }
+
+    // Type 2 Renderer
+    function renderInputWorkspace(task, ts) {
+      const isFinished = ts.status === 'correct' || ts.status === 'failed';
+      const labelEl = document.getElementById('numeric-answer-label');
+      const inputEl = document.getElementById('numeric-answer-input');
+      const btnMinus = document.getElementById('btn-sign-minus');
+      const btnPlus = document.getElementById('btn-sign-plus');
+
+      if (labelEl) labelEl.textContent = task.inputLabel;
+      if (inputEl) {
+        if (inputEl.value !== ts.inputValue) {
+          inputEl.value = ts.inputValue;
+        }
+        inputEl.disabled = isFinished;
+      }
+      if (btnMinus) btnMinus.disabled = isFinished;
+      if (btnPlus) btnPlus.disabled = isFinished;
+    }
+
+    function updateInputValue(val) {
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      ts.inputValue = val;
+      ts.lastValidationMsg = '';
+      persistState();
+    }
+
+    function applyInputSign(sign) {
+      const inputEl = document.getElementById('numeric-answer-input');
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      if (!inputEl || ts.status === 'correct' || ts.status === 'failed') return;
+
+      let cleaned = ts.inputValue.trim().replace(/^[+\-−]/, '');
+      ts.inputValue = `${sign}${cleaned}`;
+      ts.lastValidationMsg = '';
+      inputEl.value = ts.inputValue;
+      inputEl.focus();
+      persistState();
+    }
+
+    function handleInputKeydown(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitCurrentTask();
+      }
+    }
+
+    // Type 3 Renderer
+    function renderScaleWorkspace(task, ts) {
+      const isFinished = ts.status === 'correct' || ts.status === 'failed';
+      const startEl = document.getElementById('scale-start-value');
+      const btnDown = document.getElementById('btn-scale-step-down');
+      const btnUp = document.getElementById('btn-scale-step-up');
+
+      if (startEl) startEl.textContent = formatSignedTemp(task.startTemp);
+      if (btnDown) btnDown.disabled = isFinished;
+      if (btnUp) btnUp.disabled = isFinished;
+      renderScaleTaskControls();
+    }
+
+    function renderScaleTaskControls() {
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      const badge = document.getElementById('scale-picked-badge');
+      if (!badge || task.type !== 'scale') return;
+      const val = ts.pickedScaleTemp;
+      badge.className = 'picked-temp-badge';
+      if (val === null) {
+        badge.textContent = `Не выбрано`;
+      } else {
+        badge.textContent = formatSignedTemp(val);
+        if (val > 0) badge.classList.add('is-warm');
+        else if (val < 0) badge.classList.add('is-cold');
+        else badge.classList.add('is-zero');
+      }
+    }
+
+    // Type 4 Renderer (Click + Drag-and-Drop)
+    function renderOrderWorkspace(task, ts) {
+      const isFinished = ts.status === 'correct' || ts.status === 'failed';
+      const placedSet = {};
+      for (let i = 0; i < ts.placedIndices.length; i++) {
+        placedSet[ts.placedIndices[i]] = true;
+      }
+
+      let placedHtml = '';
+      if (ts.placedIndices.length === 0) {
+        placedHtml = `<span class="empty-slot-hint">Нажмите на блоки ниже или перетащите их сюда в нужном порядке…</span>`;
+      } else {
+        for (let pos = 0; pos < ts.placedIndices.length; pos++) {
+          const origIdx = ts.placedIndices[pos];
+          placedHtml += `
+            <button type="button"
+                    class="word-chip is-placed"
+                    ${isFinished ? 'disabled' : 'draggable="true"'}
+                    ondragstart="handleWordDragStart(event, 'placed', ${pos})"
+                    ondragover="handleWordDragOver(event)"
+                    ondrop="handleWordDropOnPlaced(event, ${pos})"
+                    onclick="removePlacedWord(${pos})">
+              <span class="word-order-num">${pos + 1}.</span>
+              <span>${escapeHtml(task.correctBlocks[origIdx])}</span>
+            </button>
+          `;
+        }
+      }
+
+      let bankHtml = '';
+      let remainingCount = 0;
+      for (let s = 0; s < task.shuffledOrder.length; s++) {
+        const origIdx = task.shuffledOrder[s];
+        if (placedSet[origIdx]) continue;
+        remainingCount++;
+        bankHtml += `
+          <button type="button"
+                  class="word-chip"
+                  ${isFinished ? 'disabled' : 'draggable="true"'}
+                  ondragstart="handleWordDragStart(event, 'bank', ${origIdx})"
+                  onclick="placeWordFromBank(${origIdx})">
+            <span>${escapeHtml(task.correctBlocks[origIdx])}</span>
+          </button>
+        `;
+      }
+      if (remainingCount === 0) {
+        bankHtml = `<span class="empty-slot-hint">Все блоки распределены. Нажмите на блок в верхнем поле, чтобы убрать его или поменять порядок.</span>`;
+      }
+
+      const zoneLabel = document.getElementById('assembly-zone-label');
+      const clearBtn = document.getElementById('btn-clear-words');
+      const placedList = document.getElementById('assembly-placed-list');
+      const bankList = document.getElementById('assembly-bank-list');
+
+      if (zoneLabel) zoneLabel.textContent = `Ваше правило (${ts.placedIndices.length} из ${task.correctBlocks.length})`;
+      if (clearBtn) clearBtn.classList.toggle('is-hidden', isFinished || ts.placedIndices.length === 0);
+      if (placedList) placedList.innerHTML = placedHtml;
+      if (bankList) bankList.innerHTML = bankHtml;
+    }
+
+    function placeWordFromBank(origIdx) {
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      if (ts.status === 'correct' || ts.status === 'failed') return;
+      if (ts.placedIndices.indexOf(origIdx) !== -1) return;
+
+      ts.placedIndices.push(origIdx);
+      ts.lastValidationMsg = '';
+      renderCurrentTask();
+      persistState();
+    }
+
+    function removePlacedWord(pos) {
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      if (ts.status === 'correct' || ts.status === 'failed') return;
+
+      ts.placedIndices.splice(pos, 1);
+      ts.lastValidationMsg = '';
+      renderCurrentTask();
+      persistState();
+    }
+
+    function clearPlacedWords() {
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      if (ts.status === 'correct' || ts.status === 'failed') return;
+
+      ts.placedIndices = [];
+      ts.lastValidationMsg = '';
+      renderCurrentTask();
+      persistState();
+    }
+
+    function handleWordDragStart(e, source, idx) {
+      dragWordToken = { source: source, idx: idx };
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        try { e.dataTransfer.setData('text/plain', String(idx)); } catch (err) {}
+      }
+    }
+
+    function handleZoneDragOver(e) {
+      e.preventDefault();
+      const zone = document.getElementById('assembly-drop-zone');
+      if (zone) zone.classList.add('is-drag-over');
+    }
+
+    function handleZoneDragLeave() {
+      const zone = document.getElementById('assembly-drop-zone');
+      if (zone) zone.classList.remove('is-drag-over');
+    }
+
+    function handleZoneDrop(e) {
+      e.preventDefault();
+      handleZoneDragLeave();
+      if (!dragWordToken) return;
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      if (ts.status === 'correct' || ts.status === 'failed') return;
+
+      if (dragWordToken.source === 'bank') {
+        placeWordFromBank(dragWordToken.idx);
+      }
+      dragWordToken = null;
+    }
+
+    function handleWordDragOver(e) {
+      e.preventDefault();
+    }
+
+    function handleWordDropOnPlaced(e, targetPos) {
+      e.preventDefault();
+      e.stopPropagation();
+      handleZoneDragLeave();
+      if (!dragWordToken) return;
+
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      if (ts.status === 'correct' || ts.status === 'failed') return;
+
+      if (dragWordToken.source === 'bank') {
+        if (ts.placedIndices.indexOf(dragWordToken.idx) === -1) {
+          ts.placedIndices.splice(targetPos, 0, dragWordToken.idx);
+        }
+      } else if (dragWordToken.source === 'placed') {
+        const fromPos = dragWordToken.idx;
+        if (fromPos !== targetPos && fromPos >= 0 && fromPos < ts.placedIndices.length) {
+          const moved = ts.placedIndices.splice(fromPos, 1)[0];
+          ts.placedIndices.splice(targetPos, 0, moved);
+        }
+      }
+      dragWordToken = null;
+      ts.lastValidationMsg = '';
+      renderCurrentTask();
+      persistState();
+    }
+
+    // Verification Logic (Exact 2-Attempt Pedagogical Flow)
+    function parseNumericInput(raw) {
+      const cleaned = String(raw || '')
+        .trim()
+        .replace(/°\s*[CcСс]?/g, '')
+        .replace(/−/g, '-')
+        .replace(/\s+/g, '');
+      if (!/^[+-]?\d+$/.test(cleaned)) return null;
+      const num = parseInt(cleaned, 10);
+      return Number.isNaN(num) ? null : num;
+    }
+
+    function submitCurrentTask() {
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      if (ts.status === 'correct' || ts.status === 'failed') return;
+
+      let isCorrect = false;
+      let validationMsg = '';
+
+      if (task.type === 'choice') {
+        if (ts.selectedOption === null) {
+          validationMsg = `Выберите один из четырёх вариантов ответа перед проверкой.`;
+        } else {
+          isCorrect = (ts.selectedOption === task.correctIndex);
+        }
+      } else if (task.type === 'input') {
+        const parsed = parseNumericInput(ts.inputValue);
+        if (ts.inputValue.trim() === '') {
+          validationMsg = `Введите целое число в поле ответа (например: −5 или 4).`;
+        } else if (parsed === null) {
+          validationMsg = `Пожалуйста, введите целое число цифрами (допускаются знаки «−» или «+»).`;
+        } else {
+          isCorrect = (task.acceptedValues.indexOf(parsed) !== -1);
+        }
+      } else if (task.type === 'scale') {
+        if (ts.pickedScaleTemp === null) {
+          validationMsg = `Нажмите на шкалу термометра слева или используйте кнопки −1 °C / +1 °C, чтобы отметить ответ.`;
+        } else {
+          isCorrect = (ts.pickedScaleTemp === task.targetTemp);
+        }
+      } else if (task.type === 'order') {
+        if (ts.placedIndices.length < task.correctBlocks.length) {
+          validationMsg = `Соберите все ${task.correctBlocks.length} блоков слов в верхнем поле (сейчас размещено ${ts.placedIndices.length}).`;
+        } else {
+          isCorrect = true;
+          for (let i = 0; i < task.correctBlocks.length; i++) {
+            if (ts.placedIndices[i] !== i) {
+              isCorrect = false;
+              break;
+            }
+          }
+        }
+      }
+
+      if (validationMsg) {
+        ts.lastValidationMsg = validationMsg;
+        renderFeedback();
+        return;
+      }
+
+      ts.lastValidationMsg = '';
+      ts.attempts += 1;
+
+      if (isCorrect) {
+        ts.status = 'correct';
+        ts.earnedPoints = ts.attempts === 1 ? 2 : 1;
+        if (task.demoTarget !== undefined && task.demoTarget !== null) {
+          appState.thermoTemp = task.demoTarget;
+        }
+      } else {
+        if (task.type === 'choice' && ts.selectedOption !== null) {
+          if (ts.wrongOptions.indexOf(ts.selectedOption) === -1) {
+            ts.wrongOptions.push(ts.selectedOption);
+          }
+          if (ts.attempts === 1) {
+            ts.selectedOption = null;
+          }
+        }
+        if (ts.attempts === 1) {
+          ts.status = 'retry';
+        } else {
+          ts.status = 'failed';
+          ts.earnedPoints = 0;
+          if (task.demoTarget !== undefined && task.demoTarget !== null) {
+            appState.thermoTemp = task.demoTarget;
+          }
+        }
+      }
+
+      renderAll();
+      persistState();
+    }
+
+    function renderFeedback() {
+      const task = getTaskById(appState.currentTaskId);
+      const ts = appState.tasks[task.id];
+      const panel = document.getElementById('feedback-panel');
+      const titleEl = document.getElementById('feedback-title');
+      const bodyEl = document.getElementById('feedback-body');
+      const ansBox = document.getElementById('feedback-answer-box');
+      if (!panel || !titleEl || !bodyEl || !ansBox) return;
+
+      panel.className = 'feedback-panel';
+      ansBox.className = 'feedback-answer-box is-hidden';
+      ansBox.textContent = '';
+
+      if (ts.lastValidationMsg) {
+        panel.classList.add('is-validation');
+        titleEl.textContent = `Нужен ваш ответ`;
+        bodyEl.textContent = ts.lastValidationMsg;
+        return;
+      }
+
+      if (ts.status === 'unanswered') {
+        panel.classList.add('is-hidden');
+        return;
+      }
+
+      if (ts.status === 'retry') {
+        panel.classList.add('is-hint');
+        titleEl.textContent = `Первая попытка неверна — обучающая подсказка (осталась 2-я попытка)`;
+        bodyEl.textContent = task.hint;
+        return;
+      }
+
+      if (ts.status === 'correct') {
+        panel.classList.add('is-success');
+        titleEl.textContent = ts.attempts === 1
+          ? `Верно с первой попытки! (+2 балла)`
+          : `Отлично, верно со второй попытки! (+1 балл)`;
+        bodyEl.textContent = task.explanation;
+        return;
+      }
+
+      if (ts.status === 'failed') {
+        panel.classList.add('is-error');
+        titleEl.textContent = `Вторая попытка неверна (0 баллов)`;
+        bodyEl.textContent = task.explanation;
+
+        let rightAnswerText = '';
+        if (task.type === 'choice') {
+          rightAnswerText = task.options[task.correctIndex];
+        } else if (task.type === 'input') {
+          rightAnswerText = task.displayAnswer;
+        } else if (task.type === 'scale') {
+          rightAnswerText = formatSignedTemp(task.targetTemp);
+        } else if (task.type === 'order') {
+          rightAnswerText = task.correctBlocks.join(' ');
+        }
+
+        ansBox.classList.remove('is-hidden');
+        ansBox.textContent = `Правильный ответ: ${rightAnswerText}`;
+      }
+    }
+
+    // Two-step inline reset (no confirm())
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('is-armed');
+        btn.textContent = `Подтвердить сброс?`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('is-armed');
+            btn.textContent = `Сбросить всё`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.classList.remove('is-armed');
+      btn.textContent = `Сбросить всё`;
+
+      appState = {
+        currentTaskId: 1,
+        activeFilter: 'all',
+        thermoTemp: 0,
+        showSummary: false,
+        tasks: {}
+      };
+      ensureAllTaskStates();
+
+      const btns = document.querySelectorAll('.filter-btn');
+      for (let i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('is-active', btns[i].dataset.filter === 'all');
+      }
+
+      renderAll();
+      persistState();
+    }
+
+    function renderAll() {
+      ensureAllTaskStates();
+      renderStats();
+      renderTaskMap();
+      renderCurrentTask();
+      renderThermometer();
+    }
+
+    async function initApp() {
+      buildThermometerRows();
+      ensureAllTaskStates();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.currentTaskId === 'number') appState.currentTaskId = saved.currentTaskId;
+            if (typeof saved.activeFilter === 'string') appState.activeFilter = saved.activeFilter;
+            if (typeof saved.thermoTemp === 'number') appState.thermoTemp = saved.thermoTemp;
+            if (typeof saved.showSummary === 'boolean') appState.showSummary = saved.showSummary;
+            if (saved.tasks && typeof saved.tasks === 'object') {
+              appState.tasks = saved.tasks;
+            }
+          }
+        } catch (e) {
+          // Start fresh on error
+        }
+      }
+
+      ensureAllTaskStates();
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      for (let i = 0; i < filterBtns.length; i++) {
+        filterBtns[i].classList.toggle('is-active', filterBtns[i].dataset.filter === appState.activeFilter);
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
